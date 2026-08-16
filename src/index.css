@@ -28,12 +28,6 @@ body,
   min-height: 100%;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
 body {
   min-height: 100vh;
   overflow: hidden;
@@ -47,13 +41,6 @@ textarea {
 
 button {
   cursor: pointer;
-}
-
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #25d366;
-  outline-offset: 2px;
 }
 
 a {
@@ -94,7 +81,7 @@ a {
 
   padding: 42px;
 
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.95);
 
   border: 1px solid #dfe5e7;
 
@@ -207,8 +194,6 @@ a {
   opacity: 0.6;
 
   cursor: not-allowed;
-
-  transform: none;
 }
 
 .auth-footer {
@@ -304,8 +289,6 @@ a {
   align-items: center;
 
   gap: 11px;
-
-  min-width: 0;
 }
 
 .brand-icon {
@@ -317,8 +300,6 @@ a {
   align-items: center;
   justify-content: center;
 
-  flex-shrink: 0;
-
   border-radius: 50%;
 
   background: #25d366;
@@ -326,10 +307,6 @@ a {
   color: white;
 
   font-size: 19px;
-}
-
-.brand-text {
-  min-width: 0;
 }
 
 .brand h2 {
@@ -374,8 +351,6 @@ a {
   color: #54656f;
 
   font-size: 20px;
-
-  transition: 0.15s;
 }
 
 .header-icon-btn:hover {
@@ -394,17 +369,19 @@ a {
 
   gap: 12px;
 
+  margin: 0;
+
   padding: 13px 18px;
 
   background: white;
 
   border-bottom: 1px solid #edf0f2;
+
+  border-radius: 0;
 }
 
 .current-avatar {
   position: relative;
-
-  flex-shrink: 0;
 }
 
 .avatar {
@@ -453,8 +430,6 @@ a {
   flex-direction: column;
 
   gap: 2px;
-
-  min-width: 0;
 }
 
 .current-user-info strong {
@@ -494,22 +469,16 @@ a {
   background: #f0f2f5;
 
   color: #667781;
-
-  flex-shrink: 0;
 }
 
 .search-icon {
   font-size: 14px;
-
-  flex-shrink: 0;
 }
 
 .search-box input {
   flex: 1;
 
   width: 100%;
-
-  min-width: 0;
 
   border: none;
 
@@ -567,8 +536,6 @@ a {
   font-weight: 700;
 
   letter-spacing: 0.7px;
-
-  flex-shrink: 0;
 }
 
 .contact-count {
@@ -584,8 +551,6 @@ a {
 
 .users-list {
   flex: 1;
-
-  min-height: 0;
 
   overflow-y: auto;
 
@@ -652,8 +617,6 @@ a {
   width: 49px;
   height: 49px;
 
-  flex-shrink: 0;
-
   background: #dfe5e7;
 }
 
@@ -676,8 +639,6 @@ a {
   justify-content: space-between;
 
   gap: 10px;
-
-  min-width: 0;
 }
 
 .user-name {
@@ -700,8 +661,6 @@ a {
   font-size: 10px;
 
   white-space: nowrap;
-
-  flex-shrink: 0;
 }
 
 .user-bottom {
@@ -714,8 +673,6 @@ a {
   gap: 10px;
 
   margin-top: 5px;
-
-  min-width: 0;
 }
 
 .user-status {
@@ -728,8 +685,6 @@ a {
   color: #667781;
 
   font-size: 12px;
-
-  min-width: 0;
 }
 
 .status-dot {
@@ -867,22 +822,12 @@ a {
   color: #54656f;
 }
 
-.chat-header-info {
-  min-width: 0;
-}
-
 .chat-header h3 {
-  overflow: hidden;
-
   color: #111b21;
 
   font-size: 16px;
 
   font-weight: 600;
-
-  white-space: nowrap;
-
-  text-overflow: ellipsis;
 }
 
 .chat-status {
@@ -895,8 +840,8 @@ a {
   font-size: 11px;
 }
 
-.chat-status.online {
-  color: #25a866;
+.chat-status::first-letter {
+  color: #25d366;
 }
 
 
@@ -932,8 +877,6 @@ a {
   color: #54656f;
 
   font-size: 18px;
-
-  transition: 0.15s;
 }
 
 .chat-actions button:hover {
@@ -965,10 +908,6 @@ a {
   color: #54656f;
 
   font-size: 24px;
-
-  line-height: 1;
-
-  transition: 0.15s;
 }
 
 .mobile-back-btn:hover {
@@ -982,8 +921,6 @@ a {
 
 .messages-area {
   flex: 1;
-
-  min-height: 0;
 
   overflow-y: auto;
 
@@ -1047,8 +984,6 @@ a {
     0 1px 1px rgba(0, 0, 0, 0.08);
 
   word-wrap: break-word;
-
-  overflow-wrap: anywhere;
 }
 
 .mine .message-bubble {
@@ -1197,8 +1132,6 @@ a {
 
   width: 100%;
 
-  min-width: 0;
-
   min-height: 42px;
 
   max-height: 100px;
@@ -1251,8 +1184,6 @@ a {
   color: #54656f;
 
   font-size: 22px;
-
-  transition: 0.15s;
 }
 
 .attach-btn:hover {
@@ -1290,16 +1221,12 @@ a {
 
 .send-btn:hover {
   background: #20bd5a;
-
-  transform: scale(1.03);
 }
 
 .send-btn:disabled {
   opacity: 0.45;
 
   cursor: not-allowed;
-
-  transform: none;
 }
 
 
@@ -1309,8 +1236,6 @@ a {
 
 .chat-empty {
   flex: 1;
-
-  min-height: 0;
 
   height: 100vh;
 
@@ -1451,10 +1376,6 @@ a {
     overflow: hidden;
   }
 
-  body {
-    min-height: 100dvh;
-  }
-
   .chat-app {
     position: relative;
 
@@ -1487,8 +1408,6 @@ a {
       transform 0.25s ease;
 
     border: none;
-
-    will-change: transform;
   }
 
   .chat-app.mobile-chat-open .sidebar {
@@ -1516,8 +1435,6 @@ a {
 
     transition:
       transform 0.25s ease;
-
-    will-change: transform;
   }
 
   .chat-app.mobile-chat-open .chat-window {
@@ -1711,9 +1628,7 @@ a {
   }
 
 
-  /* =========================
-     CHAT HEADER
-  ========================= */
+  /* CHAT HEADER */
 
   .chat-header {
     height: 60px;
@@ -1749,9 +1664,7 @@ a {
   }
 
 
-  /* =========================
-     MESSAGES
-  ========================= */
+  /* MESSAGES */
 
   .messages-area {
     padding: 12px 7px;
@@ -1778,9 +1691,7 @@ a {
   }
 
 
-  /* =========================
-     INPUT
-  ========================= */
+  /* INPUT */
 
   .message-input-area {
     padding:
@@ -1845,62 +1756,5 @@ a {
 
   .attach-btn {
     display: none;
-  }
-}
-
-
-/* =========================================================
-   LANDSCAPE MOBILE
-========================================================= */
-
-@media (max-width: 768px) and (orientation: landscape) {
-
-  .sidebar-header,
-  .chat-header {
-    height: 54px;
-  }
-
-  .current-user {
-    padding: 7px 12px;
-  }
-
-  .search-box {
-    height: 40px;
-
-    margin: 5px 9px;
-  }
-
-  .user-item {
-    min-height: 58px;
-
-    padding: 6px 12px;
-  }
-
-  .message-input-area {
-    min-height: 54px;
-
-    padding-top: 5px;
-    padding-bottom: 5px;
-  }
-
-  .message-input-area textarea {
-    min-height: 38px;
-  }
-}
-
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
   }
 }
