@@ -17,12 +17,25 @@ function ProtectedRoute({ children }) {
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/chat" replace />} />
+      {/* Default */}
+      <Route
+        path="/"
+        element={<Navigate to="/chat" replace />}
+      />
 
-      <Route path="/login" element={<Login />} />
+      {/* Login */}
+      <Route
+        path="/login"
+        element={<Login />}
+      />
 
-      <Route path="/register" element={<Register />} />
+      {/* Register */}
+      <Route
+        path="/register"
+        element={<Register />}
+      />
 
+      {/* Protected Chat */}
       <Route
         path="/chat"
         element={
@@ -32,7 +45,11 @@ function App() {
         }
       />
 
-      <Route path="*" element={<Navigate to="/chat" replace />} />
+      {/* Unknown route */}
+      <Route
+        path="*"
+        element={<Navigate to="/chat" replace />}
+      />
     </Routes>
   );
 }
