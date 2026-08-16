@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+
 import MessageBubble from "./MessageBubble";
 
 function ChatWindow({
@@ -6,46 +7,81 @@ function ChatWindow({
   messages,
   currentUser,
   socket,
+  onBack,
 }) {
-  const [text, setText] = useState("");
-  const [typing, setTyping] = useState(false);
+  const [text, setText] =
+    useState("");
 
-  const messagesEndRef = useRef(null);
-  const typingTimeoutRef = useRef(null);
+  const [typing, setTyping] =
+    useState(false);
+
+  const messagesEndRef =
+    useRef(null);
+
+  const typingTimeoutRef =
+    useRef(null);
 
   // -----------------------------
   // Auto scroll
   // -----------------------------
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: "smooth",
-    });
+    messagesEndRef.current?.scrollIntoView(
+      {
+        behavior: "smooth",
+      }
+    );
   }, [messages]);
 
   // -----------------------------
   // Typing listener
   // -----------------------------
   useEffect(() => {
-    if (!socket || !selectedUser) return;
+    if (!socket || !selectedUser) {
+      return;
+    }
 
-    const handleTyping = ({ userId }) => {
-      if (userId?.toString() === selectedUser._id?.toString()) {
+    const handleTyping = ({
+      userId,
+    }) => {
+      if (
+        userId?.toString() ===
+        selectedUser._id?.toString()
+      ) {
         setTyping(true);
       }
     };
 
-    const handleStopTyping = ({ userId }) => {
-      if (userId?.toString() === selectedUser._id?.toString()) {
+    const handleStopTyping = ({
+      userId,
+    }) => {
+      if (
+        userId?.toString() ===
+        selectedUser._id?.toString()
+      ) {
         setTyping(false);
       }
     };
 
-    socket.on("user_typing", handleTyping);
-    socket.on("user_stop_typing", handleStopTyping);
+    socket.on(
+      "user_typing",
+      handleTyping
+    );
+
+    socket.on(
+      "user_stop_typing",
+      handleStopTyping
+    );
 
     return () => {
-      socket.off("user_typing", handleTyping);
-      socket.off("user_stop_typing", handleStopTyping);
+      socket.off(
+        "user_typing",
+        handleTyping
+      );
+
+      socket.off(
+        "user_stop_typing",
+        handleStopTyping
+      );
     };
   }, [socket, selectedUser]);
 
@@ -54,7 +90,9 @@ function ChatWindow({
   // -----------------------------
   useEffect(() => {
     return () => {
-      clearTimeout(typingTimeoutRef.current);
+      clearTimeout(
+        typingTimeoutRef.current
+      );
     };
   }, []);
 
@@ -62,31 +100,48 @@ function ChatWindow({
   // Input change
   // -----------------------------
   const handleChange = (e) => {
-    const value = e.target.value;
+    const value =
+      e.target.value;
 
     setText(value);
 
-    if (!socket || !selectedUser) return;
+    if (!socket || !selectedUser) {
+      return;
+    }
 
+    // Empty message
     if (!value.trim()) {
-      socket.emit("stop_typing", {
-        receiverId: selectedUser._id,
-      });
+      socket.emit(
+        "stop_typing",
+        {
+          receiverId:
+            selectedUser._id,
+        }
+      );
 
       return;
     }
 
+    // Typing
     socket.emit("typing", {
-      receiverId: selectedUser._id,
+      receiverId:
+        selectedUser._id,
     });
 
-    clearTimeout(typingTimeoutRef.current);
+    clearTimeout(
+      typingTimeoutRef.current
+    );
 
-    typingTimeoutRef.current = setTimeout(() => {
-      socket.emit("stop_typing", {
-        receiverId: selectedUser._id,
-      });
-    }, 800);
+    typingTimeoutRef.current =
+      setTimeout(() => {
+        socket.emit(
+          "stop_typing",
+          {
+            receiverId:
+              selectedUser._id,
+          }
+        );
+      }, 800);
   };
 
   // -----------------------------
@@ -94,29 +149,46 @@ function ChatWindow({
   // -----------------------------
   const sendMessage = () => {
     if (!socket) return;
+
     if (!selectedUser) return;
+
     if (!text.trim()) return;
 
-    socket.emit("send_message", {
-      receiverId: selectedUser._id,
-      text: text.trim(),
-    });
+    socket.emit(
+      "send_message",
+      {
+        receiverId:
+          selectedUser._id,
+
+        text: text.trim(),
+      }
+    );
 
     setText("");
 
-    clearTimeout(typingTimeoutRef.current);
+    clearTimeout(
+      typingTimeoutRef.current
+    );
 
-    socket.emit("stop_typing", {
-      receiverId: selectedUser._id,
-    });
+    socket.emit(
+      "stop_typing",
+      {
+        receiverId:
+          selectedUser._id,
+      }
+    );
   };
 
   // -----------------------------
   // Enter key
   // -----------------------------
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (
+      e.key === "Enter" &&
+      !e.shiftKey
+    ) {
       e.preventDefault();
+
       sendMessage();
     }
   };
@@ -127,33 +199,58 @@ function ChatWindow({
   if (!selectedUser) {
     return (
       <main className="chat-empty">
+
         <div className="empty-icon">
           💬
         </div>
 
-        <h2>Your Messages</h2>
+        <h2>
+          Your Messages
+        </h2>
 
         <p>
-          Select a contact to start chatting.
+          Select a contact to start
+          chatting.
         </p>
+
       </main>
     );
   }
 
+  // -----------------------------
+  // Chat UI
+  // -----------------------------
   return (
     <main className="chat-window">
 
-      {/* HEADER */}
+      {/* =========================
+          HEADER
+      ========================= */}
+
       <header className="chat-header">
 
+        {/* Mobile back button */}
+        <button
+          type="button"
+          className="mobile-back-btn"
+          onClick={onBack}
+          aria-label="Back to contacts"
+        >
+          ←
+        </button>
+
+        {/* Avatar */}
         <div className="avatar">
           {selectedUser.username
             ?.charAt(0)
             .toUpperCase()}
         </div>
 
+        {/* User information */}
         <div>
-          <h3>{selectedUser.username}</h3>
+          <h3>
+            {selectedUser.username}
+          </h3>
 
           <span className="chat-status">
             {selectedUser.isOnline
@@ -162,23 +259,40 @@ function ChatWindow({
           </span>
         </div>
 
+        {/* Chat actions */}
         <div className="chat-actions">
-          <button type="button">
+
+          <button
+            type="button"
+            aria-label="Call"
+          >
             📞
           </button>
 
-          <button type="button">
+          <button
+            type="button"
+            aria-label="More options"
+          >
             ⋮
           </button>
+
         </div>
+
       </header>
 
-      {/* MESSAGES */}
+      {/* =========================
+          MESSAGES
+      ========================= */}
+
       <section className="messages-area">
 
+        {/* No messages */}
         {messages.length === 0 && (
           <div className="no-messages">
-            <div>👋</div>
+
+            <div>
+              👋
+            </div>
 
             <p>
               Start a conversation with{" "}
@@ -186,44 +300,64 @@ function ChatWindow({
                 {selectedUser.username}
               </strong>
             </p>
+
           </div>
         )}
 
-        {messages.map((message) => (
-          <MessageBubble
-            key={message._id}
-            message={message}
-            currentUserId={currentUser?._id}
-          />
-        ))}
+        {/* Messages */}
+        {messages.map(
+          (message) => (
+            <MessageBubble
+              key={message._id}
+              message={message}
+              currentUserId={
+                currentUser?._id
+              }
+            />
+          )
+        )}
 
-        {/* TYPING */}
+        {/* Typing indicator */}
         {typing && (
           <div className="typing-indicator">
+
             <span />
             <span />
             <span />
 
             <small>
-              {selectedUser.username} is typing...
+              {
+                selectedUser.username
+              }{" "}
+              is typing...
             </small>
+
           </div>
         )}
 
-        <div ref={messagesEndRef} />
+        {/* Scroll target */}
+        <div
+          ref={messagesEndRef}
+        />
 
       </section>
 
-      {/* INPUT */}
+      {/* =========================
+          MESSAGE INPUT
+      ========================= */}
+
       <footer className="message-input-area">
 
+        {/* Attach */}
         <button
           type="button"
           className="attach-btn"
+          aria-label="Attach file"
         >
           ＋
         </button>
 
+        {/* Text input */}
         <textarea
           value={text}
           onChange={handleChange}
@@ -232,13 +366,16 @@ function ChatWindow({
           rows={1}
         />
 
+        {/* Send */}
         <button
           type="button"
           className="send-btn"
           onClick={sendMessage}
           disabled={
-            !text.trim() || !socket
+            !text.trim() ||
+            !socket
           }
+          aria-label="Send message"
         >
           ➤
         </button>

@@ -30,42 +30,56 @@ function Chat() {
 
   const [search, setSearch] = useState("");
 
+  // -----------------------------
+  // Socket connection
+  // -----------------------------
   const [socket] = useState(() => {
     const newSocket = connectSocket();
 
     return newSocket;
   });
 
+  // -----------------------------
   // Load current user
+  // -----------------------------
   useEffect(() => {
-  const loadUser = async () => {
-    try {
-      const response = await api.get("/api/auth/me");
+    const loadUser = async () => {
+      try {
+        const response = await api.get(
+          "/api/auth/me"
+        );
 
-      setCurrentUser(response.data.user);
-    } catch (error) {
-      console.log(
-        "ME ERROR:",
-        error.response?.data || error.message
-      );
+        setCurrentUser(
+          response.data.user
+        );
+      } catch (error) {
+        console.log(
+          "ME ERROR:",
+          error.response?.data ||
+            error.message
+        );
 
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
 
+        navigate("/login");
+      }
+    };
+
+    const token =
+      localStorage.getItem("token");
+
+    if (!token) {
       navigate("/login");
+      return;
     }
-  };
 
-  const token = localStorage.getItem("token");
+    loadUser();
+  }, [navigate]);
 
-  if (!token) {
-    navigate("/login");
-    return;
-  }
-
-  loadUser();
-}, [navigate]);
-
+  // -----------------------------
+  // Socket cleanup
+  // -----------------------------
   useEffect(() => {
     if (!socket) {
       navigate("/login");
@@ -77,14 +91,20 @@ function Chat() {
     };
   }, [navigate, socket]);
 
+  // -----------------------------
   // Socket listeners
+  // -----------------------------
   useEffect(() => {
     if (!socket) return;
 
-    const handleOnlineUsers = (users) => {
+    // Online users
+    const handleOnlineUsers = (
+      users
+    ) => {
       setOnlineUsers(users);
     };
 
+    // User online
     const handleUserOnline = ({
       userId,
     }) => {
@@ -99,12 +119,16 @@ function Chat() {
       setUsers((prev) =>
         prev.map((user) =>
           user._id === userId
-            ? { ...user, isOnline: true }
+            ? {
+                ...user,
+                isOnline: true,
+              }
             : user
         )
       );
     };
 
+    // User offline
     const handleUserOffline = ({
       userId,
       lastSeen,
@@ -128,6 +152,7 @@ function Chat() {
       );
     };
 
+    // Receive message
     const handleReceiveMessage = (
       message
     ) => {
@@ -149,6 +174,7 @@ function Chat() {
       }
     };
 
+    // Message sent
     const handleMessageSent = (
       message
     ) => {
@@ -160,16 +186,20 @@ function Chat() {
         setMessages((prev) => {
           const exists = prev.some(
             (item) =>
-              item._id === message._id
+              item._id ===
+              message._id
           );
 
-          if (exists) return prev;
+          if (exists) {
+            return prev;
+          }
 
           return [...prev, message];
         });
       }
     };
 
+    // Message read
     const handleMessageRead = ({
       messageId,
     }) => {
@@ -185,6 +215,7 @@ function Chat() {
       );
     };
 
+    // Message delivered
     const handleMessageDelivered = ({
       messageId,
     }) => {
@@ -235,6 +266,7 @@ function Chat() {
       handleMessageDelivered
     );
 
+    // Cleanup
     return () => {
       socket.off(
         "online_users",
@@ -273,26 +305,32 @@ function Chat() {
     };
   }, [socket, selectedUser]);
 
+  // -----------------------------
   // Load users
+  // -----------------------------
   useEffect(() => {
     const loadUsers = async () => {
       try {
         /*
-         * Backend currently does not have
+         * Your backend currently does not have
          * a users endpoint.
          *
-         * For now users can be added from
-         * a future /api/users endpoint.
+         * Add your users API here when available.
          */
       } catch (error) {
-        console.error(error);
+        console.error(
+          "USERS ERROR:",
+          error
+        );
       }
     };
 
     loadUsers();
   }, []);
 
+  // -----------------------------
   // Load messages
+  // -----------------------------
   useEffect(() => {
     if (!selectedUser) return;
 
@@ -311,7 +349,7 @@ function Chat() {
           (message) => {
             if (
               message.receiver?._id ===
-              currentUser?._id &&
+                currentUser?._id &&
               message.status !== "read"
             ) {
               socket?.emit(
@@ -325,13 +363,39 @@ function Chat() {
           }
         );
       } catch (error) {
-        console.error(error);
+        console.error(
+          "MESSAGES ERROR:",
+          error
+        );
       }
     };
 
     loadMessages();
-  }, [selectedUser, currentUser, socket]);
+  }, [
+    selectedUser,
+    currentUser,
+    socket,
+  ]);
 
+  // -----------------------------
+  // Select user
+  // -----------------------------
+  const handleSelectUser = (user) => {
+    setMessages([]);
+    setSelectedUser(user);
+  };
+
+  // -----------------------------
+  // Back to users - mobile
+  // -----------------------------
+  const handleBack = () => {
+    setSelectedUser(null);
+    setMessages([]);
+  };
+
+  // -----------------------------
+  // Logout
+  // -----------------------------
   const handleLogout = () => {
     disconnectSocket();
 
@@ -340,6 +404,9 @@ function Chat() {
     navigate("/login");
   };
 
+  // -----------------------------
+  // Loading
+  // -----------------------------
   if (!currentUser) {
     return (
       <div className="loading-page">
@@ -348,12 +415,23 @@ function Chat() {
     );
   }
 
+  // -----------------------------
+  // UI
+  // -----------------------------
   return (
-    <div className="chat-app">
+    <div
+      className={`chat-app ${
+        selectedUser
+          ? "mobile-chat-open"
+          : "mobile-sidebar-open"
+      }`}
+    >
       <Sidebar
         users={users}
         selectedUser={selectedUser}
-        onSelectUser={setSelectedUser}
+        onSelectUser={
+          handleSelectUser
+        }
         search={search}
         setSearch={setSearch}
         onlineUsers={onlineUsers}
@@ -366,6 +444,7 @@ function Chat() {
         messages={messages}
         currentUser={currentUser}
         socket={socket}
+        onBack={handleBack}
       />
     </div>
   );
