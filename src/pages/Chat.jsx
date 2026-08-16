@@ -423,7 +423,7 @@ function Chat() {
       className={`chat-app ${
         selectedUser
           ? "mobile-chat-open"
-          : "mobile-sidebar-open"
+          : ""
       }`}
     >
       <Sidebar

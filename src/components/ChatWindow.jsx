@@ -233,7 +233,7 @@ function ChatWindow({
         <button
           type="button"
           className="mobile-back-btn"
-          onClick={onBack}
+          onClick={() => onBack?.()}
           aria-label="Back to contacts"
         >
           ←
