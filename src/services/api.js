@@ -3,7 +3,7 @@ import axios from "axios";
 const api = axios.create({
   baseURL:
     import.meta.env.VITE_API_URL ||
-    "http://192.168.0.100:5000",
+    "https://realtime-chat-backend-1-0vnd.onrender.com",
   headers: {
     "Content-Type": "application/json",
   },
